@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tangkap Bola</title>
+<body style="margin:0;background:#111827;color:#fff;font-family:sans-serif;text-align:center">
+<h2>Tangkap Bola</h2>
+<p>Skor: <b id="s">0</b> | Waktu: <b id="w">30</b></p>
+<button id="m" style="font-size:20px;padding:12px 24px">Mulai</button>
+<div id="b" style="position:fixed;width:70px;height:70px;border-radius:50%;background:#f43f5e;display:none"></div>
+<script>
+let skor = 0, waktu = 30, jam;
+function pindah() {
+  b.style.left = Math.random() * (innerWidth - 70) + "px";
+  b.style.top = 180 + Math.random() * (innerHeight - 260) + "px";
+}
+m.onclick = () => {
+  skor = 0; waktu = 30;
+  s.textContent = skor; w.textContent = waktu;
+  m.style.display = "none"; b.style.display = "block"; pindah();
+  jam = setInterval(() => {
+    w.textContent = --waktu;
+    if (waktu <= 0) {
+      clearInterval(jam);
+      b.style.display = "none"; m.style.display = "inline";
+      m.textContent = "Main lagi";
+    }
+  }, 1000);
+};
+b.onpointerdown = () => { s.textContent = ++skor; pindah(); };
+</script>
